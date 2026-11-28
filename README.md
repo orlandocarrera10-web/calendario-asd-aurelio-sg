@@ -32,3 +32,7 @@ Al primo avvio, se non esiste ancora un amministratore, l'app mostra la configur
 Inserire username, password e il valore di `ADMIN_SETUP_TOKEN` configurato su Netlify.
 Dopo la creazione, l'app mostra il normale accesso amministratore.
 Rimuovere o cambiare `ADMIN_SETUP_TOKEN` nelle variabili Netlify dopo la configurazione iniziale.
+
+Attenzione: le Netlify Functions leggono le variabili d'ambiente al momento del deploy.
+Dopo aver creato o modificato `ADMIN_SETUP_TOKEN` è necessario eseguire un nuovo deploy,
+altrimenti la Function continua a usare il valore precedente e risponde "Token di configurazione non valido".
