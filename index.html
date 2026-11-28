@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a51f32">
+  <meta name="description" content="Calendario ufficiale ASD Aurelio SG - Under 15 Maschile">
+  <title>Calendario ASD Aurelio SG</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>🏐 ASD Aurelio SG</h1>
+    <p class="subtitle">Under 15 Maschile PROMOZIONALE · Girone B · Stagione 2026–2027</p>
+    <div class="stats">
+      <div class="stat"><b id="total-count">14</b><span>partite</span></div>
+      <div class="stat"><b id="home-count">7</b><span>in casa</span></div>
+      <div class="stat"><b id="away-count">7</b><span>in trasferta</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="meta-row">
+    <span id="updated-label">Calendario ufficiale · Stagione 2026–2027</span>
+    <div class="admin-tools">
+      <span id="public-label">Consultazione pubblica</span>
+      <button id="admin-open" class="btn btn-light">Accesso amministratore</button>
+      <button id="admin-exit" class="btn btn-light hidden">Esci</button>
+    </div>
+  </div>
+
+  <section id="login-panel" class="panel hidden">
+    <h2 id="login-title">Accesso amministratore</h2>
+    <form id="login-form" class="form-grid">
+      <label>Username<input name="username" autocomplete="username" required maxlength="100"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Accedi</button><button class="btn btn-light" id="login-cancel" type="button">Annulla</button></div>
+      <p class="form-error" id="login-error"></p>
+    </form>
+    <form id="setup-form" class="form-grid hidden">
+      <p class="help">Prima configurazione: crea le credenziali dell'amministratore. Non serve un indirizzo email.</p>
+      <label>Username<input name="username" autocomplete="username" required maxlength="100"></label>
+      <label>Password (almeno 10 caratteri)<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>Token di configurazione<input name="setupToken" type="password" autocomplete="off" required></label>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Crea amministratore</button><button class="btn btn-light" id="setup-cancel" type="button">Annulla</button></div>
+      <p class="form-error" id="setup-error"></p>
+    </form>
+  </section>
+
+  <section id="admin-panel" class="panel hidden">
+    <div class="panel-heading"><h2 id="match-form-title">Aggiungi partita</h2><span class="admin-badge">Amministratore</span></div>
+    <form id="match-form" class="form-grid">
+      <input type="hidden" name="id">
+      <div class="two-col">
+        <label>Data<input name="match_date" type="date" required></label>
+        <label>Ora<input name="match_time" type="time" required></label>
+      </div>
+      <label>Avversario<input name="opponent" required maxlength="200"></label>
+      <label>Tipo partita<select name="match_type"><option value="home">Casa</option><option value="away">Trasferta</option></select></label>
+      <label>Palestra / impianto<input name="venue" maxlength="250"></label>
+      <label>Indirizzo<input name="address"></label>
+      <label>Città<input name="city" maxlength="150"></label>
+      <div class="two-col">
+        <label>Risultato<input name="result" placeholder="es. 3-1" maxlength="30"></label>
+        <label>Giornata<input name="match_day" type="number" min="1" max="99" required></label>
+      </div>
+      <label>Note<textarea name="notes" rows="2"></textarea></label>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Salva partita</button><button class="btn btn-light" type="button" id="match-cancel">Annulla</button></div>
+      <p class="form-error" id="match-error"></p>
+    </form>
+  </section>
+
+  <section id="next-match" class="next-card hidden">
+    <div class="eyebrow">PROSSIMA PARTITA</div>
+    <h2 id="next-title"></h2>
+    <strong id="next-date"></strong>
+    <span id="next-type" class="tag"></span>
+    <p class="address" id="next-address"></p>
+    <div class="countdown" id="countdown"></div>
+    <div class="card-actions">
+      <a id="next-map" class="btn btn-light" target="_blank" rel="noopener">📍 Maps</a>
+      <button id="next-ics" class="btn btn-light">＋ Calendario</button>
+    </div>
+  </section>
+
+  <div class="filters" aria-label="Filtri calendario">
+    <button class="filter active" data-filter="all">Tutte</button>
+    <button class="filter" data-filter="home">Casa</button>
+    <button class="filter" data-filter="away">Trasferta</button>
+    <select id="month-filter" aria-label="Filtra per mese"><option value="all">Tutti i mesi</option></select>
+  </div>
+
+  <div id="match-list" aria-live="polite"><div class="empty">Caricamento calendario…</div></div>
+  <p class="footnote">Calendario ASD Aurelio SG · Under 15 Maschile PROMOZIONALE · Girone B · Stagione 2026–2027. Verificare eventuali variazioni comunicate dalla società o dal comitato organizzatore.</p>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>
