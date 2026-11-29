@@ -39,14 +39,6 @@
       <div class="form-actions"><button class="btn btn-primary" type="submit">Accedi</button><button class="btn btn-light" id="login-cancel" type="button">Annulla</button></div>
       <p class="form-error" id="login-error"></p>
     </form>
-    <form id="setup-form" class="form-grid hidden">
-      <p class="help">Prima configurazione: crea le credenziali dell'amministratore. Non serve un indirizzo email.</p>
-      <label>Username<input name="username" autocomplete="username" required maxlength="100"></label>
-      <label>Password (almeno 10 caratteri)<input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
-      <label>Token di configurazione<input name="setupToken" type="password" autocomplete="off" required></label>
-      <div class="form-actions"><button class="btn btn-primary" type="submit">Crea amministratore</button><button class="btn btn-light" id="setup-cancel" type="button">Annulla</button></div>
-      <p class="form-error" id="setup-error"></p>
-    </form>
   </section>
 
   <section id="admin-panel" class="panel hidden">

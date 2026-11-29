@@ -100,13 +100,6 @@ async function checkAuth(){
     $("#admin-open").classList.toggle("hidden",isAdmin);
     $("#admin-exit").classList.toggle("hidden",!isAdmin);
     $("#public-label").textContent=isAdmin?"Amministratore: sessione attiva":"Consultazione pubblica";
-    if(!isAdmin && s.setupNeeded){
-      $("#login-title").textContent="Prima configurazione amministratore";
-      $("#login-form").classList.add("hidden");$("#setup-form").classList.remove("hidden");
-    }else{
-      $("#login-title").textContent="Accesso amministratore";
-      $("#setup-form").classList.add("hidden");$("#login-form").classList.remove("hidden");
-    }
     renderList();
   }catch(e){console.error(e);}
 }
@@ -134,17 +127,11 @@ async function deleteMatch(id){
 }
 $("#admin-open").onclick=()=>showLogin(true);
 $("#login-cancel").onclick=()=>showLogin(false);
-$("#setup-cancel").onclick=()=>showLogin(false);
 $("#admin-exit").onclick=async()=>{await request("/api/logout",{method:"POST"});isAdmin=false;$("#admin-panel").classList.add("hidden");$("#admin-exit").classList.add("hidden");$("#admin-open").classList.remove("hidden");$("#public-label").textContent="Consultazione pubblica";renderList();};
 $("#login-form").onsubmit=async e=>{
   e.preventDefault();const f=new FormData(e.currentTarget);
   try{await request("/api/auth",{method:"POST",body:JSON.stringify({username:f.get("username"),password:f.get("password")})});e.currentTarget.reset();showLogin(false);await checkAuth();await loadMatches();}
   catch(err){$("#login-error").textContent=err.message;}
-};
-$("#setup-form").onsubmit=async e=>{
-  e.preventDefault();const f=new FormData(e.currentTarget);
-  try{await request("/api/admin-setup",{method:"POST",body:JSON.stringify({username:f.get("username"),password:f.get("password"),setupToken:f.get("setupToken")})});e.currentTarget.reset();showLogin(false);await checkAuth();}
-  catch(err){$("#setup-error").textContent=err.message;}
 };
 $("#match-form").onsubmit=async e=>{
   e.preventDefault();const f=new FormData(e.currentTarget), type=f.get("match_type"), opp=f.get("opponent");
