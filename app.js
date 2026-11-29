@@ -129,8 +129,16 @@ $("#admin-open").onclick=()=>showLogin(true);
 $("#login-cancel").onclick=()=>showLogin(false);
 $("#admin-exit").onclick=async()=>{await request("/api/logout",{method:"POST"});isAdmin=false;$("#admin-panel").classList.add("hidden");$("#admin-exit").classList.add("hidden");$("#admin-open").classList.remove("hidden");$("#public-label").textContent="Consultazione pubblica";renderList();};
 $("#login-form").onsubmit=async e=>{
-  e.preventDefault();const f=new FormData(e.currentTarget);
-  try{await request("/api/auth",{method:"POST",body:JSON.stringify({username:f.get("username"),password:f.get("password")})});e.currentTarget.reset();showLogin(false);await checkAuth();await loadMatches();}
+  e.preventDefault();
+  const form=e.currentTarget;
+  const f=new FormData(form);
+  try{
+    await request("/api/auth",{method:"POST",body:JSON.stringify({username:f.get("username"),password:f.get("password")})});
+    form.reset();
+    showLogin(false);
+    await checkAuth();
+    await loadMatches();
+  }
   catch(err){$("#login-error").textContent=err.message;}
 };
 $("#match-form").onsubmit=async e=>{
