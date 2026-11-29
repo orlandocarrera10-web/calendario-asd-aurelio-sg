@@ -33,11 +33,16 @@ function countdown(m){
   $("#countdown").innerHTML=[[days,"GIORNI"],[hours,"ORE"],[mins,"MINUTI"],[secs,"SECONDI"]].map(([n,l])=>`<span>${n}<small>${l}</small></span>`).join("");
 }
 function ics(m){
-  const start=dateTime(m), end=new Date(start.getTime()+90*60000);
-  const stamp=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-  const text=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ASD Aurelio SG//Calendario//IT\r\nBEGIN:VEVENT\r\nUID:aurelio-${m.match_code||m.id}@calendario-asd-aurelio-sg\r\nDTSTAMP:${stamp(new Date())}\r\nDTSTART:${stamp(start)}\r\nDTEND:${stamp(end)}\r\nSUMMARY:${TEAM} - ${opponent(m)}\r\nLOCATION:${fullAddress(m)}\r\nDESCRIPTION:${m.notes||""}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
-  const blob=new Blob([text],{type:"text/calendar;charset=utf-8"}), url=URL.createObjectURL(blob), a=document.createElement("a");
-  a.href=url;a.download=`partita-asd-aurelio-${m.match_date}.ics`;a.click();URL.revokeObjectURL(url);
+  const start=dateTime(m);
+  const end=new Date(start.getTime()+90*60000);
+  const params=new URLSearchParams({
+    action:"TEMPLATE",
+    text:`${TEAM} - ${opponent(m)}`,
+    dates:`${start.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}/${end.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}`,
+    details:`Partita ${TEAM} - ${opponent(m)}`,
+    location:fullAddress(m)
+  });
+  window.open(`https://calendar.google.com/calendar/render?${params.toString()}`,"_blank");
 }
 function renderNext(){
   const now=new Date(), next=matches.filter(m=>dateTime(m)>=now).sort((a,b)=>dateTime(a)-dateTime(b))[0];
